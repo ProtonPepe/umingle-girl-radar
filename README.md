@@ -7,8 +7,8 @@
   A Umingle userscript that watches the camera for you: peace sign to skip, automatic male / no-face / frozen / black-screen skipping, country blocklists, auto-hi to females, recording, gallery and more.</p>
 
   <p>
-    <img alt="version" src="https://img.shields.io/badge/version-9.1-ff4d9d?style=flat-square">
-    <img alt="works with" src="https://img.shields.io/badge/works%20with-Tampermonkey%20%7C%20Agent%20Huang-7c3aed?style=flat-square">
+    <img alt="version" src="https://img.shields.io/badge/version-9.2-ff4d9d?style=flat-square">
+    <img alt="works with" src="https://img.shields.io/badge/works%20with-Agent%20Huang-7c3aed?style=flat-square">
     <img alt="site" src="https://img.shields.io/badge/site-umingle.com-ec4899?style=flat-square">
   </p>
 
@@ -51,7 +51,7 @@ Everything runs locally in your browser. Settings are saved in `localStorage`; c
 
 ## Install
 
-### Option 1 — Agent Huang (easy)
+### Install with Agent Huang (easy)
 
 1. Install **Agent Huang** from **[github.com/beverlymatildausa2/agent-huang](https://github.com/beverlymatildausa2/agent-huang)** and follow its setup instructions.
 2. In your browser's extension details page, enable **Allow User Scripts**.
@@ -61,19 +61,10 @@ Everything runs locally in your browser. Settings are saved in `localStorage`; c
 
 Agent Huang understands `@require`, so the hand and face-detection libraries load automatically.
 
-### Option 2 — Tampermonkey
-
-1. Install the **Tampermonkey** extension in your browser.
-2. Open [`umingle.js`](umingle.js) in this repo and copy the full source (`Ctrl+A`, `Ctrl+C`).
-3. Click Tampermonkey -> **Create a new script...**, select everything in the editor, paste over it, and press `Ctrl+S` to save.
-   - Or try **Utilities -> Install from URL** and paste:
-     `https://raw.githubusercontent.com/ProtonPepe/umingle-girl-radar/main/umingle.js`
-4. Make sure the script is enabled, then open **https://umingle.com/video/**.
-
-### Option 3 — direct link
+### Direct link
 
 - Raw script: `https://raw.githubusercontent.com/ProtonPepe/umingle-girl-radar/main/umingle.js`
-- Save it and add it to whichever userscript manager you use.
+- Add it to Agent Huang and reload the site.
 
 > You need internet access to `cdn.jsdelivr.net` and `cdnjs.cloudflare.com` once, so the userscript can load MediaPipe Hands, face-api.js and JSZip.
 
@@ -82,14 +73,15 @@ Agent Huang understands `@require`, so the hand and face-detection libraries loa
 ## Quick start
 
 1. Open **https://umingle.com/video/** and allow camera + microphone access.
-2. Click the **gear button** in the bottom-left corner to open the settings.
-3. Set what you want enabled, then click **Save**.
-4. Use the **peace panel** on the right:
+2. Click the **Made by Evan Zim** button in the top-left corner to open this repo on GitHub.
+3. Click the **gear button** in the bottom-left corner to open the settings.
+4. Set what you want enabled, then click **Save**.
+5. Use the **peace panel** on the right:
    - **Pause All / Resume All** stops or resumes all automatic actions.
    - **Enable Peace / Disable Peace** toggles peace-sign auto-skip.
    - **Gallery** opens saved screenshots and recordings.
    - **Configure Country Skip List** opens the country blocklist.
-5. Make sure **Master** is ACTIVE (green). The status line shows what the detectors see in real time (`No hand detected`, `PEACE SIGN DETECTED`, etc.).
+6. Make sure **Master** is ACTIVE (green). The status line shows what the detectors see in real time (`No hand detected`, `PEACE SIGN DETECTED`, etc.).
 
 ### Hotkeys
 
@@ -142,7 +134,7 @@ When a call just started, Umingle asks for a second key press (`Really? Esc`) be
 ## Troubleshooting
 
 - **Panel shows "Waiting for local camera":** make sure camera permission is allowed and you are on `https://umingle.com/video/`.
-- **Hand or face detection unavailable:** the CDN scripts were blocked. Check that your userscript manager supports `@require` and that jsDelivr/cdnjs are reachable.
+- **Hand or face detection unavailable:** the CDN scripts were blocked. Make sure Agent Huang is running the script (it supports `@require`) and that jsDelivr/cdnjs are reachable.
 - **It does not skip:** the script must be enabled and **Master** active; also check that `Peace Auto-Skip` (or the relevant skip option) is on. The peace panel log should show `ACTION: pressed Escape (Start/Skip hotkey)`.
 - **Umingle says to turn off your VPN:** that check is server-side on Umingle, not caused by this script. Change or disable your VPN and refresh.
 - **Models take a few seconds:** first load downloads the models; give it a moment.

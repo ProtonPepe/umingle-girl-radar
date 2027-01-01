@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Umingle Girl Radar
 // @namespace    https://github.com/ProtonPepe/umingle-girl-radar
-// @version      9.1
+// @version      9.2
 // @description  Auto-skip to the girls on Umingle: peace-sign skip, skip males, no-face, frozen/black camera, country blocklist, female auto-hi, recorder, gallery, drag/resize and hotkeys.
 // @author       ProtonPepe
 // @homepageURL  https://github.com/ProtonPepe/umingle-girl-radar
@@ -210,6 +210,8 @@
 
         #ome-settings-btn { position: fixed; bottom: 20px; left: 20px; background: #ff5e00; color: white; border: none; border-radius: 50%; width: 45px; height: 45px; font-size: 20px; cursor: pointer; z-index: 999999; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s; }
         #ome-settings-btn:hover { transform: scale(1.1); }
+        #ome-made-by { position: fixed; top: 12px; left: 12px; z-index: 2147482600; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: linear-gradient(135deg, #ff3d9a, #7c3aed); color: #ffffff !important; font: 700 13px/1 "Segoe UI", Arial, sans-serif; text-decoration: none !important; box-shadow: 0 6px 18px rgba(255,61,154,0.45); border: 1px solid rgba(255,255,255,0.35); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+        #ome-made-by:hover { transform: translateY(-1px) scale(1.03); box-shadow: 0 8px 24px rgba(255,61,154,0.65); color: #ffffff !important; }
         #ome-settings-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #222 !important; color: #fff !important; padding: 25px; border-radius: 12px; z-index: 1000000; box-shadow: 0 10px 30px rgba(0,0,0,0.7); font-family: Arial, sans-serif; width: 380px; border: 1px solid #444; max-height: 85vh; overflow-y: auto; }
         #ome-settings-modal h3 { margin-top: 0; color: #ff5e00; border-bottom: 1px solid #444; padding-bottom: 10px; }
         .ome-setting-row { margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
@@ -460,6 +462,17 @@
         btn.id = 'ome-settings-btn';
         btn.innerHTML = '⚙️';
         document.body.appendChild(btn);
+
+        if (!document.getElementById('ome-made-by')) {
+            const madeBy = document.createElement('a');
+            madeBy.id = 'ome-made-by';
+            madeBy.href = 'https://github.com/ProtonPepe/umingle-girl-radar';
+            madeBy.target = '_blank';
+            madeBy.rel = 'noopener noreferrer';
+            madeBy.textContent = 'Made by Evan Zim';
+            madeBy.title = 'Open Umingle Girl Radar on GitHub';
+            document.body.appendChild(madeBy);
+        }
 
         const modal = document.createElement('div');
         modal.id = 'ome-settings-modal';
